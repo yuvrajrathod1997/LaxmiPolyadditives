@@ -1,0 +1,155 @@
+@model Enquiry
+@{
+    ViewData["Title"] = "Contact Us";
+    ViewData["Description"] = "Contact Laxmi Polyadditives, GIDC Sarigam, Valsad, Gujarat. Call +91 97123 81788 or email info@laxmipolyadditives.com for grades, samples and quotes.";
+    var products = (IReadOnlyList<Product>)ViewBag.Products;
+    var sentBy = TempData["EnquirySent"] as string;
+}
+
+<partial name="_PageHeader" model='new PageHeaderModel("Contact", "Us", "/images/banner1.jpg", ("Contact Us", null))' />
+
+<!-- Contact info -->
+<section class="section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="eyebrow eyebrow--center">Contact Information</span>
+            <h2 class="heading">We&rsquo;re Here to <span>Help</span></h2>
+            <p class="section-sub">Questions about a grade, a sample request or a quote — reach our team by phone, email or visit our office in Sarigam.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-sm-6 col-lg-3">
+                <div class="ccard">
+                    <div class="ccard__icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <h3>Visit Us</h3>
+                    <p>902, GIDC Sarigam, Nargol Char Rasta, Sarigam, Tal: Umbergam, Dist: Valsad, Gujarat – 396155</p>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="ccard">
+                    <div class="ccard__icon"><i class="fas fa-phone-alt"></i></div>
+                    <h3>Call Us</h3>
+                    <a href="tel:@SiteInfo.Phone1Tel">@SiteInfo.Phone1</a>
+                    <a href="tel:@SiteInfo.Phone2Tel">@SiteInfo.Phone2</a>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="ccard">
+                    <div class="ccard__icon"><i class="fas fa-envelope"></i></div>
+                    <h3>Email Us</h3>
+                    <a href="mailto:@SiteInfo.Email">@SiteInfo.Email</a>
+                    <a href="mailto:@SiteInfo.AltEmail">@SiteInfo.AltEmail</a>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="ccard">
+                    <div class="ccard__icon"><i class="fas fa-globe"></i></div>
+                    <h3>Website</h3>
+                    <a href="@SiteInfo.WebsiteUrl">@SiteInfo.Website</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Enquiry form -->
+<section class="section section--tint anchor" id="enquiry">
+    <div class="container">
+        <div class="row gy-5 align-items-start">
+            <div class="col-lg-5">
+                <span class="eyebrow">Send an Enquiry</span>
+                <h2 class="heading">Request a <span>Quote</span> or Sample</h2>
+                <p>Tell us your application, the product you're interested in and the quantity you need. Our technical team will get back to you with the right grade.</p>
+                <ul class="checklist">
+                    <li><i class="fas fa-check"></i>Grade recommendation for your process</li>
+                    <li><i class="fas fa-check"></i>Samples for lab and line trials</li>
+                    <li><i class="fas fa-check"></i>Pricing for domestic and export orders</li>
+                </ul>
+            </div>
+            <div class="col-lg-7">
+                <div class="form-card">
+                    @if (sentBy is not null)
+                    {
+                        <div class="form-success" role="status">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <strong>Thank you, @sentBy!</strong>
+                                <p class="mb-0">Your enquiry has been received. Our team will contact you shortly.</p>
+                            </div>
+                        </div>
+                    }
+                    <form asp-action="Contact" method="post" novalidate>
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="Name" class="form-label">Full name *</label>
+                                <input asp-for="Name" class="form-control" autocomplete="name" />
+                                <span asp-validation-for="Name" class="field-error"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Company" class="form-label">Company</label>
+                                <input asp-for="Company" class="form-control" autocomplete="organization" />
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Email" class="form-label">Email *</label>
+                                <input asp-for="Email" class="form-control" type="email" autocomplete="email" />
+                                <span asp-validation-for="Email" class="field-error"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Phone" class="form-label">Phone *</label>
+                                <input asp-for="Phone" class="form-control" type="tel" autocomplete="tel" />
+                                <span asp-validation-for="Phone" class="field-error"></span>
+                            </div>
+                            <div class="col-12">
+                                <label asp-for="ProductSlug" class="form-label">Product of interest</label>
+                                <select asp-for="ProductSlug" class="form-select">
+                                    <option value="">General enquiry</option>
+                                    @foreach (var p in products)
+                                    {
+                                        <option value="@p.Slug">@p.Name</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label asp-for="Message" class="form-label">Your requirement *</label>
+                                <textarea asp-for="Message" class="form-control" rows="5" placeholder="Application, grade, monthly quantity…"></textarea>
+                                <span asp-validation-for="Message" class="field-error"></span>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn-lx w-100 justify-content-center"><i class="fas fa-paper-plane"></i> Send Enquiry</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Units -->
+<section class="section anchor" id="units">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="eyebrow eyebrow--center">Manufacturing Facility Locations</span>
+            <h2 class="heading">Our <span>Units</span></h2>
+        </div>
+        <div class="row g-4">
+            @foreach (var u in SiteInfo.Units)
+            {
+                <div class="col-md-4">
+                    <div class="unit">
+                        <span class="unit__num">@u.No</span>
+                        <span class="unit__tag">@u.Tag</span>
+                        <h3>@u.Name</h3>
+                        <p><i class="fas fa-map-marker-alt"></i>@u.Location</p>
+                        <a class="unit__dir" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=@Uri.EscapeDataString(u.Location)">Get directions <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Map -->
+<section class="map">
+    <iframe title="Laxmi Polyadditives location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="@SiteInfo.MapEmbed"></iframe>
+</section>

@@ -1,0 +1,121 @@
+@model IReadOnlyList<Product>
+@{
+    ViewData["Title"] = "About Us";
+    ViewData["Description"] = "Laxmi Polyadditives was incorporated in 2010. Three manufacturing units, 8,000 m² and 15,000 MT annual capacity of PVC stabilizers and lubricants.";
+}
+
+<partial name="_PageHeader" model='new PageHeaderModel("About", "Us", "/images/banner1.jpg", ("About Us", null))' />
+
+<!-- Intro -->
+<section class="section">
+    <div class="container">
+        <div class="row align-items-center gy-5">
+            <div class="col-lg-6">
+                <div class="about-media reveal">
+                    <img src="~/images/about.jpg" alt="Laxmi Polyadditives laboratory" loading="lazy" />
+                    <div class="about-media__badge">
+                        <strong>2010</strong>
+                        <span>Year of<br />incorporation</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 ps-lg-5">
+                <span class="eyebrow">About Us</span>
+                <h2 class="heading">Innovative Solutions in <span>PVC Stabilizers</span> &amp; Lubricants</h2>
+                <p class="lead-lx">Laxmi Polyadditives was incorporated in the year 2010 by a dedicated professional with 35 years of experience in PVC stabilizer manufacturing and technical services.</p>
+                <p>The company operates three manufacturing units across a total area of 8,000 square meters, boasting a combined annual production capacity of 15,000 metric tonnes (MT).</p>
+                <p>We manufacture, export and supply a whole range of PVC stabilizers and lubricants for rigid and flexible PVC processing.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats -->
+<section class="stats stats--flat">
+    <div class="container">
+        <div class="stats__grid">
+            @foreach (var (value, suffix, label) in SiteInfo.Stats)
+            {
+                <div class="stat reveal">
+                    <div class="stat__num">@value<small>@suffix</small></div>
+                    <div class="stat__label">@label</div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Portfolio -->
+<section class="section section--tint">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="eyebrow eyebrow--center">Core Product Portfolio</span>
+            <h2 class="heading">What We <span>Manufacture</span></h2>
+        </div>
+        <div class="portfolio">
+            @foreach (var p in Model)
+            {
+                <a href="/products/@p.Slug" class="portfolio__item reveal">
+                    <i class="fas @p.Icon"></i>
+                    <span>@p.Name</span>
+                    <i class="fas fa-arrow-right portfolio__arrow"></i>
+                </a>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Quality -->
+<section class="section" id="quality">
+    <div class="container">
+        <div class="row align-items-center gy-5">
+            <div class="col-lg-6">
+                <span class="eyebrow">Quality &amp; Infrastructure</span>
+                <h2 class="heading">Built on <span>Science</span>, Backed by Testing</h2>
+                <p class="mb-4">The organization features an advanced manufacturing facility supported by a skilled technical team. Operations are backed by a fully equipped, state-of-the-art in-house Analytical Lab and Application Lab dedicated to strict quality control, research, and performance evaluations.</p>
+                <div class="qitem reveal">
+                    <div class="qitem__icon"><i class="fas fa-industry"></i></div>
+                    <div><h3>Advanced Manufacturing Facility</h3><p>Supported by a skilled technical team.</p></div>
+                </div>
+                <div class="qitem reveal">
+                    <div class="qitem__icon"><i class="fas fa-microscope"></i></div>
+                    <div><h3>In-house Analytical Lab</h3><p>Fully equipped and state-of-the-art, dedicated to strict quality control.</p></div>
+                </div>
+                <div class="qitem reveal">
+                    <div class="qitem__icon"><i class="fas fa-vials"></i></div>
+                    <div><h3>Application Lab</h3><p>Dedicated to research and performance evaluations.</p></div>
+                </div>
+            </div>
+            <div class="col-lg-6 ps-lg-5">
+                <div class="quality-media reveal">
+                    <img src="~/images/banner2.jpg" alt="PVC stabilizer powder and applications" loading="lazy" />
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Units -->
+<section class="section section--dark">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="eyebrow eyebrow--center eyebrow--light">Manufacturing Facility Locations</span>
+            <h2 class="heading heading--light">Our <span>Units</span></h2>
+        </div>
+        <div class="row g-4">
+            @foreach (var u in SiteInfo.Units)
+            {
+                <div class="col-md-4 reveal">
+                    <div class="unit unit--dark">
+                        <span class="unit__num">@u.No</span>
+                        <span class="unit__tag">@u.Tag</span>
+                        <h3>@u.Name</h3>
+                        <p><i class="fas fa-map-marker-alt"></i>@u.Location</p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<partial name="_Cta" />

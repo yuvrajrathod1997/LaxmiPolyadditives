@@ -1,0 +1,66 @@
+@model Product
+@{
+    ViewData["Title"] = Model.Name;
+    ViewData["Description"] = $"{Model.Name} by Laxmi Polyadditives – {Model.ShortDescription} Grades, appearance and field of application.";
+    var (lead, accent) = Model.SplitName();
+    var others = (IReadOnlyList<Product>)ViewBag.Others;
+}
+
+<partial name="_PageHeader" model='new PageHeaderModel(lead, accent, "/images/banner1.jpg", ("Products", "/products"), (Model.Name, null)) { Intro = Model.ShortDescription }' />
+
+<section class="section section--compact">
+    <div class="container">
+        <div class="product-intro">
+            <div class="product-intro__icon"><i class="fas @Model.Icon"></i></div>
+            <div class="product-intro__body">
+                <p>@Model.Description</p>
+                <div class="tags">
+                    @foreach (var a in Model.KeyApplications)
+                    {
+                        <span class="tag">@a</span>
+                    }
+                </div>
+            </div>
+            <div class="product-intro__actions">
+                <a href="/contact?product=@Model.Slug#enquiry" class="btn-lx"><i class="fas fa-paper-plane"></i> Enquire Now</a>
+                <button type="button" class="btn-lx btn-lx--outline-dark" onclick="window.print()"><i class="fas fa-print"></i> Print Data</button>
+            </div>
+        </div>
+
+        <div class="table-filter">
+            <i class="fas fa-search"></i>
+            <input type="search" id="tableFilter" placeholder="Filter grades by code or application, e.g. &quot;pipe&quot;, &quot;cable&quot;, &quot;foam&quot;" aria-label="Filter grades" />
+            <span class="table-filter__count" id="tableFilterCount"></span>
+        </div>
+
+        @foreach (var t in Model.Tables)
+        {
+            <partial name="_SpecTable" model="t" />
+        }
+        <p class="note"><i class="fas fa-info-circle"></i> Values are typical. Contact us for the complete technical data sheet (TDS) and samples of any grade.</p>
+    </div>
+</section>
+
+<section class="section section--tint section--compact">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Explore More</span>
+                <h2 class="heading">Other <span>Products</span></h2>
+            </div>
+        </div>
+        <div class="row g-4">
+            @foreach (var p in others)
+            {
+                <div class="col-md-6 col-lg-4 col-xl">
+                    <a class="mini-card" href="/products/@p.Slug">
+                        <i class="fas @p.Icon"></i>
+                        <span>@p.Name</span>
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<partial name="_Cta" />

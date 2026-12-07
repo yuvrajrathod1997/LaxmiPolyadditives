@@ -1,0 +1,8 @@
+@model Product
+<a href="/products/@Model.Slug" class="pcard">
+    <span class="pcard__icon"><i class="fas @Model.Icon"></i></span>
+    <span class="pcard__count">@Model.GradeCount grades</span>
+    <h3 class="pcard__title">@Model.Name</h3>
+    <p class="pcard__text">@Model.ShortDescription</p>
+    <span class="pcard__more">View technical data <i class="fas fa-arrow-right"></i></span>
+</a>

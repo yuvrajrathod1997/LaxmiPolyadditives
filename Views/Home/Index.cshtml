@@ -1,0 +1,154 @@
+﻿@model IReadOnlyList<Product>
+@{
+    ViewData["Title"] = "";
+    var slides = new[]
+    {
+        new { Img = "banner1.jpg", Tag = "PVC Heat Stabilizers", Title = "Innovative Solutions…", Accent = "PVC Stabilizers & Lubricants",
+              Text = "Complete range of stabilizers and additives for rigid and flexible PVC processing — trusted by pipe, profile, cable and hose manufacturers since 2010.",
+              Primary = ("Explore Products", "/products"), Secondary = ("Get a Quote", "/contact#enquiry") },
+        new { Img = "banner2.jpg", Tag = "15,000 MT Annual Capacity", Title = "Lead, Ca-Zn &", Accent = "Organic Stabilizers",
+              Text = "One Pack, Super Pack and metal-free stabilizer systems engineered for pressure pipes, SWR, column pipes, profiles and foam boards.",
+              Primary = ("View Product Range", "/products"), Secondary = ("Talk to Us", "/contact") },
+        new { Img = "banner3.jpg", Tag = "In-house Analytical & Application Lab", Title = "Quality You Can", Accent = "Measure",
+              Text = "Every batch is tested in our state-of-the-art lab for heat stability, consistency and performance before it reaches your extruder.",
+              Primary = ("Our Quality", "/about#quality"), Secondary = ("Contact Us", "/contact") },
+    };
+    var applications = new[]
+    {
+        ("fa-water", "Pressure & Column Pipes"), ("fa-tint", "SWR & Agri Pipes"), ("fa-door-open", "Doors & Window Profiles"),
+        ("fa-th-large", "Foam Board & Sheet"), ("fa-bolt", "Wire & Cable"), ("fa-wind", "Hose & Garden Pipe"),
+        ("fa-faucet", "CPVC Pipe & Fittings"), ("fa-film", "Film, Sheet & Medical"),
+    };
+}
+
+<!-- Hero -->
+<section class="hero">
+    <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="7000">
+        <div class="carousel-indicators hero__dots">
+            @for (var i = 0; i < slides.Length; i++)
+            {
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="@i" class="@(i == 0 ? "active" : "")" aria-current="@(i == 0 ? "true" : null)" aria-label="Slide @(i + 1)"></button>
+            }
+        </div>
+        <div class="carousel-inner">
+            @for (var i = 0; i < slides.Length; i++)
+            {
+                var s = slides[i];
+                <div class="carousel-item @(i == 0 ? "active" : "")">
+                    <div class="hero__slide">
+                        <div class="hero__bg" style="background-image:url('/images/@s.Img')"></div>
+                        <div class="container position-relative">
+                            <div class="hero__content">
+                                <span class="hero__tag">@s.Tag</span>
+                                @if (i == 0)
+                                {
+                                    <h1 class="hero__title">@s.Title<br /><span>@s.Accent</span></h1>
+                                }
+                                else
+                                {
+                                    <h2 class="hero__title">@s.Title <span>@s.Accent</span></h2>
+                                }
+                                <p class="hero__text">@s.Text</p>
+                                <div class="hero__btns">
+                                    <a href="@s.Primary.Item2" class="btn-lx">@s.Primary.Item1 <i class="fas fa-arrow-right"></i></a>
+                                    <a href="@s.Secondary.Item2" class="btn-lx btn-lx--outline">@s.Secondary.Item1</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+        <button class="carousel-control-prev hero__arrow" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev" aria-label="Previous slide"><i class="fas fa-chevron-left"></i></button>
+        <button class="carousel-control-next hero__arrow" type="button" data-bs-target="#heroCarousel" data-bs-slide="next" aria-label="Next slide"><i class="fas fa-chevron-right"></i></button>
+    </div>
+</section>
+
+<!-- Stats -->
+<section class="stats">
+    <div class="container">
+        <div class="stats__grid">
+            @foreach (var (value, suffix, label) in SiteInfo.Stats)
+            {
+                <div class="stat reveal">
+                    <div class="stat__num">@value<small>@suffix</small></div>
+                    <div class="stat__label">@label</div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- About -->
+<section class="section" id="about">
+    <div class="container">
+        <div class="row align-items-center gy-5">
+            <div class="col-lg-6">
+                <div class="about-media reveal">
+                    <img src="~/images/about.jpg" alt="Laxmi Polyadditives laboratory" loading="lazy" />
+                    <div class="about-media__badge">
+                        <strong>35+</strong>
+                        <span>Years of expertise in<br />PVC stabilizers</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 ps-lg-5">
+                <span class="eyebrow">About Us</span>
+                <h2 class="heading">Stabilizing PVC with <span>Experience</span> &amp; Innovation</h2>
+                <p class="lead-lx">Laxmi Polyadditives was incorporated in the year 2010 by a dedicated professional with 35 years of experience in PVC stabilizer manufacturing and technical services.</p>
+                <p>We manufacture, export and supply a whole range of PVC stabilizers and lubricants for rigid and flexible PVC processing. The company operates three manufacturing units across a total area of 8,000 square meters, with a combined annual production capacity of 15,000 metric tonnes.</p>
+                <ul class="checklist">
+                    <li><i class="fas fa-check"></i>Lead, Ca-Zn and metal-free organic systems</li>
+                    <li><i class="fas fa-check"></i>In-house Analytical &amp; Application Lab</li>
+                    <li><i class="fas fa-check"></i>Three units in Gujarat and Maharashtra</li>
+                </ul>
+                <a href="/about" class="btn-lx mt-2">Read More <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Products -->
+<section class="section section--tint" id="products">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Our Products</span>
+                <h2 class="heading">Product <span>Range</span></h2>
+            </div>
+            <p class="section-head__text">Six families, @Model.Sum(p => p.GradeCount) grades — each with full technical data. Pick a range or search every grade by application.</p>
+        </div>
+        <div class="row g-4">
+            @foreach (var p in Model)
+            {
+                <div class="col-md-6 col-lg-4 reveal">
+                    <partial name="_ProductCard" model="p" />
+                </div>
+            }
+        </div>
+        <div class="text-center mt-5">
+            <a href="/products#finder" class="btn-lx btn-lx--dark"><i class="fas fa-search"></i> Open the Grade Finder</a>
+        </div>
+    </div>
+</section>
+
+<!-- Applications -->
+<section class="section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="eyebrow eyebrow--center">Applications</span>
+            <h2 class="heading">Where Our Stabilizers <span>Work</span></h2>
+        </div>
+        <div class="apps">
+            @foreach (var (icon, label) in applications)
+            {
+                <div class="app reveal">
+                    <i class="fas @icon"></i>
+                    <span>@label</span>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<partial name="_Cta" />

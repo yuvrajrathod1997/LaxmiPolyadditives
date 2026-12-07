@@ -1,0 +1,83 @@
+@model IReadOnlyList<Product>
+@{
+    ViewData["Title"] = "Products";
+    ViewData["Description"] = "PVC stabilizers and lubricants by Laxmi Polyadditives: Metallic Stearate, One Pack, Commodities, Ca-Zn One Pack, Lubricants & Additives, CPVC Super Pack. Search every grade by application.";
+    var grades = (IReadOnlyList<GradeEntry>)ViewBag.Grades;
+}
+
+<partial name="_PageHeader" model='new PageHeaderModel("Our", "Products", "/images/banner3.jpg", ("Products", null)) { Intro = $"Six product families and {grades.Count} grades for rigid and flexible PVC processing." }' />
+
+<section class="section">
+    <div class="container">
+        <div class="row g-4">
+            @foreach (var p in Model)
+            {
+                <div class="col-md-6 col-lg-4 reveal">
+                    <partial name="_ProductCard" model="p" />
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="section section--tint anchor" id="finder">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Grade Finder</span>
+                <h2 class="heading">Find a Grade by <span>Application</span></h2>
+            </div>
+            <p class="section-head__text">Type what you make — pipe, cable, profile, foam, hose — or a grade code to search all @grades.Count grades.</p>
+        </div>
+
+        <div class="finder">
+            <div class="finder__controls">
+                <div class="table-filter mb-0 flex-grow-1">
+                    <i class="fas fa-search"></i>
+                    <input type="search" id="finderInput" placeholder="Search grades, e.g. &quot;column pipe&quot; or &quot;CZ 2014&quot;" aria-label="Search grades" />
+                </div>
+                <div class="finder__chips" role="group" aria-label="Filter by product">
+                    <button type="button" class="chip active" data-family="">All</button>
+                    @foreach (var p in Model)
+                    {
+                        <button type="button" class="chip" data-family="@p.Slug">@p.Name</button>
+                    }
+                </div>
+                <div class="finder__quick">
+                    <span>Popular:</span>
+                    @foreach (var q in new[] { "pressure pipe", "cable", "profile", "foam", "hose", "CPVC", "SWR" })
+                    {
+                        <button type="button" class="quick" data-q="@q">@q</button>
+                    }
+                </div>
+            </div>
+
+            <div class="finder__count" id="finderCount" aria-live="polite"></div>
+            <div class="spec__scroll finder__table">
+                <table class="spec__table">
+                    <thead>
+                        <tr><th>Grade</th><th>Product</th><th>Appearance</th><th class="col-app">Field of Application</th><th></th></tr>
+                    </thead>
+                    <tbody id="finderBody">
+                        @foreach (var g in grades)
+                        {
+                            <tr data-family="@g.ProductSlug" data-text="@($"{g.Grade} {g.ProductName} {g.Table} {g.Appearance} {g.Application}".ToLowerInvariant())">
+                                <td class="cell-grade"><span class="grade-chip">@g.Grade</span></td>
+                                <td class="cell-group">@g.ProductName</td>
+                                <td>@(string.IsNullOrEmpty(g.Appearance) ? "–" : g.Appearance)</td>
+                                <td class="cell-app">@g.Application</td>
+                                <td class="text-end"><a class="row-link" href="/products/@g.ProductSlug" aria-label="View @g.ProductName"><i class="fas fa-arrow-right"></i></a></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+                <div class="finder__empty" id="finderEmpty" hidden>
+                    <i class="fas fa-flask"></i>
+                    <p>No grade matches that search. <a href="/contact#enquiry">Ask our technical team</a> — we may have a custom solution.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<partial name="_Cta" />

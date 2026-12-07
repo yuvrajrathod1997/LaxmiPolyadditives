@@ -1,0 +1,21 @@
+@model PageHeaderModel
+<section class="page-header">
+    <div class="page-header__bg" style="background-image:url('@Model.Image')"></div>
+    <div class="container position-relative">
+        <nav aria-label="breadcrumb">
+            <ol class="crumbs">
+                <li><a href="/">Home</a></li>
+                @foreach (var (label, url) in Model.Crumbs)
+                {
+                    if (string.IsNullOrEmpty(url)) { <li aria-current="page">@label</li> }
+                    else { <li><a href="@url">@label</a></li> }
+                }
+            </ol>
+        </nav>
+        <h1 class="page-header__title">@Model.Lead @if (!string.IsNullOrEmpty(Model.Accent)) {<span>@Model.Accent</span>}</h1>
+        @if (!string.IsNullOrEmpty(Model.Intro))
+        {
+            <p class="page-header__intro">@Model.Intro</p>
+        }
+    </div>
+</section>

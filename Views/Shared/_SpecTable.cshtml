@@ -1,0 +1,54 @@
+@model SpecTable
+<div class="spec">
+    <div class="spec__head">
+        <h2 class="spec__title"><i class="fas fa-table"></i>@Model.Title</h2>
+        <span class="spec__count">@Model.Rows.Count grades</span>
+    </div>
+    <p class="spec__hint d-md-none"><i class="fas fa-arrows-alt-h"></i> Swipe sideways to see all columns</p>
+    <div class="spec__scroll">
+        <table class="spec__table @(Model.Columns.Count > 5 ? "spec__table--wide" : "")">
+            <thead>
+                <tr>
+                    @for (var c = 0; c < Model.Columns.Count; c++)
+                    {
+                        <th scope="col" class="@(c == Model.ApplicationColumn ? "col-app" : "")">@Model.Columns[c]</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @for (var r = 0; r < Model.Rows.Count; r++)
+                {
+                    var row = Model.Rows[r];
+                    var startsGroup = Model.GroupColumn is int gc && Model.MergeColumns.Contains(gc) && Model.RowSpan(r, gc) > 0 && r > 0;
+                    <tr class="@(startsGroup ? "group-start" : "")">
+                        @for (var c = 0; c < row.Length; c++)
+                        {
+                            var span = Model.RowSpan(r, c);
+                            if (span == 0) { continue; }
+                            var cls = c == Model.GradeColumn ? "cell-grade"
+                                    : c == Model.GroupColumn ? "cell-group"
+                                    : c == Model.ApplicationColumn ? "cell-app"
+                                    : "";
+                            if (span > 1) { cls += " cell-shared"; }
+                            <td class="@cls" rowspan="@(span > 1 ? (int?)span : null)">
+                                @if (c == Model.GradeColumn)
+                                {
+                                    <span class="grade-chip">@row[c]</span>
+                                }
+                                else
+                                {
+                                    var lines = row[c].Split('\n');
+                                    for (var i = 0; i < lines.Length; i++)
+                                    {
+                                        @lines[i]
+                                        if (i < lines.Length - 1) { <br /> }
+                                    }
+                                }
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
